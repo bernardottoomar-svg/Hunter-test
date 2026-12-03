@@ -1,4 +1,4 @@
-const CACHE="hunter-test-a606f0b17317dc8e0afc", ASSETS=["./","./icon-180.png","./icon-192.png","./icon-512.png","./index.html","./manifest.webmanifest","./assets/index-B6lSTR5Q.css","./assets/index-CStsvZci.js"];
+const CACHE="hunter-test-f1746a8eaec5b235fded", ASSETS=["./","./icon-180.png","./icon-192.png","./icon-512.png","./index.html","./manifest.webmanifest","./assets/index-B6lSTR5Q.css","./assets/index-DV0HxSIX.js"];
 self.addEventListener('install',e=>e.waitUntil(caches.open(CACHE).then(c=>c.addAll(ASSETS))));
 self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(k=>k.startsWith("hunter-test-")&&k!==CACHE).map(k=>caches.delete(k))))));
 self.addEventListener('fetch',e=>{if(e.request.method!=='GET'||new URL(e.request.url).origin!==location.origin)return;e.respondWith(caches.open(CACHE).then(async c=>{if(e.request.mode==='navigate'&&new URL(e.request.url).pathname===new URL(self.registration.scope).pathname){try{const fresh=await fetch(e.request,{cache:'no-store'});if(fresh.ok)return fresh;}catch{}return await c.match('./index.html')||Response.error();}return await c.match(e.request)||fetch(e.request)}))});

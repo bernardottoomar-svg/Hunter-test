@@ -1,4 +1,4 @@
-const CACHE="hunter-test-40dd5438fa23d6be9cd3", ASSETS=["./","./icon-180.png","./icon-192.png","./icon-512.png","./index.html","./manifest.webmanifest","./assets/index-CiGnGQkY.css","./assets/index-ngoapaBn.js"];
+const CACHE="hunter-test-d4d54f16835dbaaa9263", ASSETS=["./","./icon-180.png","./icon-192.png","./icon-512.png","./index.html","./manifest.webmanifest","./assets/index-CiGnGQkY.css","./assets/index-Dk9z-LpT.js"];
 self.addEventListener('install',e=>e.waitUntil(caches.open(CACHE).then(c=>c.addAll(ASSETS))));
 self.addEventListener('message',e=>{if(e.data?.type==='HUNTER_ACTIVATE')e.waitUntil(self.skipWaiting());});
 self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(k=>k.startsWith("hunter-test-")&&k!==CACHE).map(k=>caches.delete(k)))).then(()=>self.clients.claim())));
